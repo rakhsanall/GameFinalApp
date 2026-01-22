@@ -1,0 +1,48 @@
+﻿
+@using GameFinalApp.ViewModels.Game
+
+@model List<GameGetVM>
+<div class="container">
+    <br />
+    <a style="background-color: #04AA6D;display:inline-block; margin:30px 0;color: white; padding: 5px 29px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;" asp-action="Create" asp-controller="Game">Create</a>
+    <br />
+    <div class="row">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#Id</th>
+                    <th scope="col">Image</th>                 
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Category Name</th>
+                  
+                    <th scope="col">Actions</th>
+
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <th scope="row">@item.Id</th>
+                        <td width="70px" height="70px"><img width="70px" height="70px" src="~/assets/images/@item.ImageUrl" /></td>
+                        <td>@item.Name</td>
+                        <td>@item.Price</td>
+                        <td>@item.CategoryName</td>
+                        <td>
+                            <a style="background-color: blue;display:inline-block;color: white; padding: 5px 29px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;" asp-action="Update" asp-controller="Game" asp-route-id="@item.Id">Update</a>
+                            <a style="background-color: red;display:inline-block;color: white; padding: 5px 29px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;" asp-action="Delete" asp-controller="Game" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+
+                }
+
+
+
+
+            </tbody>
+        </table>
+
+    </div>
+</div>
